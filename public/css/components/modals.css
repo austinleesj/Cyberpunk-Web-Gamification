@@ -1,0 +1,22 @@
+/*=====================================================================================
+  MODAL COMPONENTS
+  Modal dialog styles.
+======================================================================================*/
+
+.modal-content {
+    background-color: var(--surface);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+.modal-header {
+    border-bottom-color: var(--border-color);
+}
+
+.modal-footer {
+    border-top-color: var(--border-color);
+}
+
+.btn-close {
+    filter: invert(1);
+}

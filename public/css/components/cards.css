@@ -1,0 +1,35 @@
+/*=====================================================================================
+  CARD COMPONENTS
+  Card styles for challenges, shop items, profiles, etc.
+======================================================================================*/
+
+.card {
+    background-color: var(--surface);
+    border-color: var(--border-color);
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+    color: var(--text-primary);
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.15);
+}
+
+.card-header {
+    background-color: var(--surface-light);
+    border-bottom-color: var(--border-color);
+}
+
+/* Challenge/Item cards with enhanced hover effect */
+.challenge-card {
+    height: 100%;
+    transition: all 0.3s ease;
+    border: 1px solid var(--border-color);
+}
+
+.challenge-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px rgba(0, 240, 255, 0.2);
+    border-color: var(--primary-color);
+}

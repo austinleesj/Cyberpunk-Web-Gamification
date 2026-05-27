@@ -1,0 +1,26 @@
+/*=====================================================================================
+  BADGE COMPONENTS
+  Badge styles for difficulty levels, rarity, ranks, etc.
+======================================================================================*/
+
+/* Difficulty badges */
+.badge-easy {
+    background-color: #00ff88;
+    color: #0a0a0f;
+}
+
+.badge-medium {
+    background-color: #fcee09;
+    color: #0a0a0f;
+}
+
+.badge-hard {
+    background-color: #ff2d6a;
+    color: #ffffff;
+}
+
+.badge-extreme {
+    background-color: #9d4edd;
+    color: #ffffff;
+    box-shadow: 0 0 10px rgba(157, 78, 221, 0.5);
+}

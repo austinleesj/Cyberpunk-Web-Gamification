@@ -1,0 +1,23 @@
+/*=====================================================================================
+  TAB COMPONENTS
+  Navigation tabs styles (used in leaderboard).
+======================================================================================*/
+
+.nav-tabs {
+    border-bottom-color: var(--border-color);
+}
+
+.nav-tabs .nav-link {
+    color: var(--text-secondary);
+}
+
+.nav-tabs .nav-link:hover {
+    border-color: var(--border-color);
+    color: var(--primary-color);
+}
+
+.nav-tabs .nav-link.active {
+    background-color: var(--surface);
+    border-color: var(--border-color) var(--border-color) var(--surface);
+    color: var(--primary-color);
+}

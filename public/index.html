@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberPunk Edge City - Wellness Through Chrome</title>
+
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- My custom CSS files -->
+    <link rel="stylesheet" href="css/color.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components/navbar.css">
+</head>
+
+<body>
+    <!-- Navigation bar container - navbar component will be injected here -->
+    <div id="navbar"></div>
+
+    <!-- Hero Section -->
+    <main>
+        <!-- Hero banner with call to action -->
+        <section class="bg-custom-primary text-white py-5">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <h1 class="display-4 fw-bold mb-4" style="color: #FBBF24;">Welcome to Edge City, Edgerunner</h1>
+                        <p class="lead mb-4" style="color: #FBBF24;">
+                            Jack in and prove your worth. Complete wellness challenges, earn street cred,
+                            upgrade your chrome, and rise through the ranks of Night City.
+                        </p>
+                        <div class="d-flex gap-3" id="heroGuest">
+                            <a href="register.html" class="btn btn-light btn-lg">Become an Edgerunner</a>
+                            <a href="login.html" class="btn btn-outline-light btn-lg">Jack In</a>
+                        </div>
+                        <div class="d-flex gap-3 d-none" id="heroLoggedIn">
+                            <a href="profile.html" class="btn btn-light btn-lg">My Profile</a>
+                            <a href="challenges.html" class="btn btn-outline-light btn-lg">Browse Challenges</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 text-center mt-4 mt-lg-0">
+                        <!-- Hero image - CyberPunk logo -->
+                        <img src="https://raw.githubusercontent.com/austinleesj/BED-CA2-images/main/cyberpunk-2077-logo-3440x1440-13050.png"
+                            alt="CyberPunk Edge City" class="img-fluid" style="max-width: 100%; width: 100%;">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="py-5">
+            <div class="container">
+                <h2 class="text-center mb-5">Your Path to Street Cred</h2>
+                <div class="row g-4">
+                    <!-- Feature 1: Challenges -->
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card h-100 text-center p-4 challenge-card">
+                            <i class="bi bi-heart-pulse-fill mx-auto mb-3" style="font-size: 80px; color: #ff2d6a;"></i>
+                            <h5 class="card-title">Wellness Challenges</h5>
+                            <p class="card-text text-secondary">
+                                Take on wellness challenges and track your progress through Night City
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Feature 2: Points & Rewards -->
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card h-100 text-center p-4 challenge-card">
+                            <i class="bi bi-coin mx-auto mb-3" style="font-size: 80px; color: #fcee09;"></i>
+                            <h5 class="card-title">Earn Points</h5>
+                            <p class="card-text text-secondary">
+                                Stack points from completed challenges and spend them on cyberware upgrades
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Feature 3: Street Cred -->
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card h-100 text-center p-4 challenge-card">
+                            <i class="bi bi-trophy-fill mx-auto mb-3" style="font-size: 80px; color: #9d4edd;"></i>
+                            <h5 class="card-title">Street Cred</h5>
+                            <p class="card-text text-secondary">
+                                Unlock achievements, rank up from Bronze Merc to Chrome God
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Feature 4: Crews -->
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card h-100 text-center p-4 challenge-card">
+                            <i class="bi bi-people-fill mx-auto mb-3" style="font-size: 80px; color: #00f0ff;"></i>
+                            <h5 class="card-title">Join a Crew</h5>
+                            <p class="card-text text-secondary">
+                                Form crews, compete on leaderboards, and dominate Edge City
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action Section -->
+        <section class="bg-light py-5" id="ctaGuest">
+            <div class="container text-center">
+                <h2 class="mb-4">Ready to Hit the Streets?</h2>
+                <p class="lead text-secondary mb-4">
+                    Every legend starts somewhere. Create your edgerunner profile and begin your rise.
+                </p>
+                <a href="register.html" class="btn btn-primary btn-lg">Create Edgerunner Account</a>
+            </div>
+        </section>
+        <section class="bg-light py-5 d-none" id="ctaLoggedIn">
+            <div class="container text-center">
+                <h2 class="mb-4">What's Your Next Move, Edgerunner?</h2>
+                <p class="lead text-secondary mb-4">
+                    Check the challenges board, upgrade your chrome, or climb the leaderboard.
+                </p>
+                <div class="d-flex gap-3 justify-content-center">
+                    <a href="challenges.html" class="btn btn-primary btn-lg">Browse Challenges</a>
+                    <a href="shop.html" class="btn btn-outline-primary btn-lg">Cyberware Shop</a>
+                    <a href="leaderboard.html" class="btn btn-outline-primary btn-lg">Leaderboard</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-dark text-white text-center py-4">
+            <div class="container">
+                <p class="mb-0">&copy; 2025 CyberPunk Edge City. All rights reserved.</p>
+                <p class="text-secondary mb-0">The streets are waiting, Edgerunner.</p>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Bootstrap 5.3 JavaScript Bundle (includes Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- My JavaScript files -->
+    <script src="js/services/getCurrentURL.js"></script>
+    <script src="js/services/queryCmds.js"></script>
+    <script src="js/utils/auth.js"></script>
+    <script src="js/components/navBar.js"></script>
+    <script src="js/components/userNavbarToggle.js"></script>
+    <script>
+        // Toggle home page CTAs based on login state
+        document.addEventListener("DOMContentLoaded", function () {
+            const token = localStorage.getItem("token");
+            if (token) {
+                document.getElementById("heroGuest").classList.add("d-none");
+                document.getElementById("heroLoggedIn").classList.remove("d-none");
+                document.getElementById("ctaGuest").classList.add("d-none");
+                document.getElementById("ctaLoggedIn").classList.remove("d-none");
+            }
+        });
+    </script>
+</body>
+
+</html>

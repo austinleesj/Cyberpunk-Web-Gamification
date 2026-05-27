@@ -1,0 +1,25 @@
+/*=====================================================================================
+  FORM COMPONENTS
+  Input fields, selects, and form styling.
+======================================================================================*/
+
+.form-control, .form-select {
+    background-color: var(--surface-light);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+.form-control::placeholder {
+    color: var(--text-secondary);
+}
+
+.form-label {
+    color: var(--text-primary);
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(0, 240, 255, 0.25);
+    background-color: var(--surface-light);
+    color: var(--text-primary);
+}

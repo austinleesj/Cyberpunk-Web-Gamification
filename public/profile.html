@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edgerunner Profile - CyberPunk Edge City</title>
+
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- My custom CSS files -->
+    <link rel="stylesheet" href="css/color.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components/navbar.css">
+</head>
+
+<body>
+    <!-- Navigation bar container - navbar component will be injected here -->
+    <div id="navbar"></div>
+
+    <!-- Main content area -->
+    <main class="container py-4">
+        <!-- Loading spinner (shown while fetching data) -->
+        <div id="loadingSpinner" class="spinner-container">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+
+        <!-- Alert message (hidden by default) -->
+        <div id="profileAlert" class="alert d-none" role="alert">
+            <span id="profileAlertText"></span>
+        </div>
+
+        <!-- Profile content (hidden until data loads) -->
+        <div id="profileContent" class="d-none">
+            <!-- User Header -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="card bg-gradient bg-custom-primary text-white">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center">
+                                <!-- User avatar (using custom CyberPunk logo) -->
+                                <img id="profilePicture"
+                                    src="https://raw.githubusercontent.com/austinleesj/BED-CA2-images/main/david_1.png"
+                                    alt="Edgerunner Avatar" class="rounded-circle me-3"
+                                    style="width: 80px; height: 80px; object-fit: cover; border: 3px solid #00f0ff;">
+                                <div>
+                                    <h2 class="mb-1" id="username">Loading...</h2>
+                                    <p class="mb-0 opacity-75" id="userRank">Loading rank...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Cards Row -->
+            <div class="row g-4 mb-4">
+                <!-- Current Points -->
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card">
+                        <i class="bi bi-coin" style="font-size: 40px; color: #fcee09;"></i>
+                        <h3 id="currentPoints">0</h3>
+                        <p>Current Points</p>
+                    </div>
+                </div>
+
+                <!-- Total Points Earned -->
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card"
+                        style="background: linear-gradient(135deg, #1a1a2e, #0a0a0f); border-color: #ff2d6a;">
+                        <i class="bi bi-cash-stack" style="font-size: 40px; color: #ff2d6a;"></i>
+                        <h3 id="totalPoints">0</h3>
+                        <p>Total Earned</p>
+                    </div>
+                </div>
+
+                <!-- Achievements Unlocked -->
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card"
+                        style="background: linear-gradient(135deg, #1a1a2e, #0a0a0f); border-color: #fcee09;">
+                        <i class="bi bi-trophy-fill" style="font-size: 40px; color: #fcee09;"></i>
+                        <h3 id="achievementCount">0</h3>
+                        <p>Achievements</p>
+                    </div>
+                </div>
+
+                <!-- Current Streak -->
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card"
+                        style="background: linear-gradient(135deg, #1a1a2e, #0a0a0f); border-color: #00ff88;">
+                        <i class="bi bi-fire" style="font-size: 40px; color: #ff6b35;"></i>
+                        <h3 id="currentStreak">0</h3>
+                        <p>Day Streak</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Equipped Cyberware Section -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title mb-3">Equipped Cyberware</h5>
+                            <div id="equippedList">
+                                <!-- Equipped items will be populated here by JavaScript -->
+                            </div>
+                            <div id="noEquipped" class="text-center text-muted py-3 d-none">
+                                <p>No cyberware equipped. Visit the Cyberware Shop to get started!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cyberware Inventory Section -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title mb-3">Cyberware Inventory</h5>
+                            <div id="inventoryList" class="row g-3">
+                                <!-- Inventory items will be populated here by JavaScript -->
+                            </div>
+                            <div id="noInventory" class="text-center text-muted py-3 d-none">
+                                <p>No cyberware owned yet. Purchase some from the Cyberware Shop!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Crew Section -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title mb-3">My Crew</h5>
+                            <div id="crewInfo" class="d-none">
+                                <!-- Crew info will be populated here by JavaScript -->
+                            </div>
+                            <div id="noCrew" class="text-center text-muted py-3 d-none">
+                                <p>You're not part of any crew yet.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Achievements Section -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title mb-3">My Achievements</h5>
+                            <div id="achievementsList" class="row g-3">
+                                <!-- Achievements will be populated here by JavaScript -->
+                            </div>
+                            <div id="noAchievements" class="text-center text-muted py-4 d-none">
+                                <p>No achievements unlocked yet. Complete challenges to earn achievements!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bootstrap 5.3 JavaScript Bundle (includes Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- My JavaScript files - Order matters! -->
+    <script src="js/services/getCurrentURL.js"></script>
+    <script src="js/services/queryCmds.js"></script>
+    <script src="js/utils/auth.js"></script>
+    <script src="js/components/navBar.js"></script>
+    <script src="js/components/userNavbarToggle.js"></script>
+    <script src="js/pages/profile.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,281 @@
+/*=====================================================================================
+  MAIN STYLESHEET - CYBERPUNK EDGE CITY APPLICATION
+  Styling for layout, typography, and common elements.
+  I'm keeping this minimal because Bootstrap handles most of the styling.
+  Theme: Dark cyberpunk with neon glow effects
+======================================================================================*/
+
+/* Import cyberpunk-style Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+/* Body and overall layout */
+body {
+    font-family: 'Rajdhani', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--background);
+    color: var(--text-primary);
+    margin: 0;
+    padding: 0;
+}
+
+/* Cyberpunk grid background pattern */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Animated background particles effect */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-20px) rotate(180deg);
+    }
+}
+
+.floating-particles::after {
+    content: '●';
+    position: absolute;
+    color: var(--primary-color);
+    font-size: 8px;
+    opacity: 0.1;
+    animation: float 6s ease-in-out infinite;
+}
+
+/* Headings use Orbitron for cyberpunk feel */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Orbitron', 'Segoe UI', sans-serif;
+    letter-spacing: 0.5px;
+}
+
+/* Main content container - ensures footer stays at bottom */
+/* Calculate min-height: viewport height minus navbar height (56px) */
+main {
+    min-height: calc(100vh - 56px);
+    padding: 2rem 0;
+}
+
+/* Navbar styling - dark cyberpunk */
+.navbar {
+    background-color: #050508 !important;
+    box-shadow: 0 2px 10px rgba(0, 240, 255, 0.15);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.navbar-brand span {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--primary-color);
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+}
+
+.navbar .nav-link {
+    color: var(--text-secondary);
+    font-weight: 500;
+    transition: color 0.3s, text-shadow 0.3s;
+}
+
+.navbar .nav-link:hover {
+    color: var(--primary-color);
+    text-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
+}
+
+/* Card enhancements for challenge/achievement cards */
+.challenge-card {
+    height: 100%;
+    transition: all 0.3s ease;
+    border: 1px solid var(--border-color);
+    background-color: var(--surface);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.challenge-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 240, 255, 0.2);
+    border-color: var(--primary-color);
+}
+
+/* Badge styling for difficulty levels - cyberpunk colors */
+.badge-easy {
+    background-color: #00ff88;
+    color: #0a0a0f;
+}
+
+.badge-medium {
+    background-color: #fcee09;
+    color: #0a0a0f;
+}
+
+.badge-hard {
+    background-color: #ff2d6a;
+    color: #ffffff;
+}
+
+.badge-extreme {
+    background-color: #9d4edd;
+    color: #ffffff;
+    box-shadow: 0 0 10px rgba(157, 78, 221, 0.5);
+}
+
+/* Star rating display */
+.star-rating {
+    color: #fcee09;
+    font-size: 1.2rem;
+    text-shadow: 0 0 5px rgba(252, 238, 9, 0.4);
+}
+
+/* Loading spinner */
+.spinner-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 200px;
+}
+
+/* Empty state messages */
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-secondary);
+}
+
+.empty-state img {
+    max-width: 200px;
+    opacity: 0.5;
+    margin-bottom: 1rem;
+}
+
+/* Form styling enhancements - neon cyan glow */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(0, 240, 255, 0.25);
+    background-color: var(--surface-light);
+    color: var(--text-primary);
+}
+
+/* Alert/warning card styling */
+.alert {
+    border-radius: 0.5rem;
+}
+
+/* Profile stats cards - cyberpunk neon gradients */
+.stat-card {
+    background: linear-gradient(135deg, #1a1a2e, #0a0a0f);
+    border: 1px solid var(--primary-color);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.1);
+}
+
+.stat-card h3 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+}
+
+.stat-card p {
+    margin: 0.5rem 0 0 0;
+    opacity: 0.9;
+}
+
+/* Responsive image sizing */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Pulse effect for active elements */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(0, 240, 255, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(0, 240, 255, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(0, 240, 255, 0);
+    }
+}
+
+.btn-primary:focus {
+    animation: pulse 1.5s infinite;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2rem;
+    }
+
+    .hero-image {
+        display: none;
+    }
+
+    .btn-lg {
+        padding: 0.75rem 1.5rem;
+        font-size: 1rem;
+    }
+
+    .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .section-padding {
+        padding: 3rem 0;
+    }
+}
+
+/* Utility classes */
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.text-truncate-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Neon text glow utility */
+.neon-text {
+    color: var(--primary-color);
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.5), 0 0 20px rgba(0, 240, 255, 0.3);
+}
+
+/* Neon border glow utility */
+.neon-border {
+    border: 1px solid var(--primary-color);
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+}
+
+/* Footer styling */
+footer {
+    background-color: #050508 !important;
+    border-top: 1px solid var(--border-color);
+}

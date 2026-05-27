@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Street Cred Rankings - CyberPunk Edge City</title>
+
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- My custom CSS files -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/color.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components/navbar.css">
+</head>
+
+<body>
+    <!-- Navigation bar container - navbar component will be injected here -->
+    <div id="navbar"></div>
+
+    <!-- Main content area -->
+    <main class="container py-4">
+        <!-- Page Header -->
+        <div class="row mb-4">
+            <div class="col-12 text-center">
+                <img src="https://raw.githubusercontent.com/austinleesj/BED-CA2-images/main/Cyberpunk_2077_logo.svg.png"
+                    alt="Cyberpunk 2077 Logo" style="width: 80px;" class="mb-3">
+                <h1 class="display-4 fw-bold gradient-text">Street Cred Rankings</h1>
+                <p class="lead text-light-gray">See who runs Edge City</p>
+            </div>
+        </div>
+
+        <!-- Leaderboard Tabs -->
+        <ul class="nav nav-tabs mb-4" id="leaderboardTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="users-tab" data-bs-toggle="tab" data-bs-target="#users"
+                    type="button" role="tab">
+                    Top Edgerunners
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="crews-tab" data-bs-toggle="tab" data-bs-target="#crews" type="button"
+                    role="tab">
+                    Top Crews
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="achievements-tab" data-bs-toggle="tab" data-bs-target="#achievements"
+                    type="button" role="tab">
+                    Top Achievers
+                </button>
+            </li>
+        </ul>
+
+        <!-- Tab Content -->
+        <div class="tab-content" id="leaderboardTabContent">
+            <!-- Top Users Tab -->
+            <div class="tab-pane fade show active" id="users" role="tabpanel">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title mb-4">Top Edgerunners by Points</h5>
+
+                        <!-- Loading spinner -->
+                        <div id="usersLoading" class="spinner-container">
+                            <div class="spinner-border text-primary" role="status"></div>
+                        </div>
+
+                        <!-- Users table -->
+                        <div id="usersTable" class="table-responsive d-none">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th width="60">Rank</th>
+                                        <th>Username</th>
+                                        <th>Points</th>
+                                        <th>Rank</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="usersTableBody">
+                                    <!-- Populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Empty state -->
+                        <div id="usersEmpty" class="text-center py-4 d-none">
+                            <p class="text-muted">No edgerunners on the leaderboard yet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top Crews Tab -->
+            <div class="tab-pane fade" id="crews" role="tabpanel">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title mb-4">Top Crews by Total Points</h5>
+
+                        <!-- Loading spinner -->
+                        <div id="crewsLoading" class="spinner-container">
+                            <div class="spinner-border text-primary" role="status"></div>
+                        </div>
+
+                        <!-- Crews table -->
+                        <div id="crewsTable" class="table-responsive d-none">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th width="60">Rank</th>
+                                        <th>Crew Name</th>
+                                        <th>Total Points</th>
+                                        <th>Members</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="crewsTableBody">
+                                    <!-- Populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Empty state -->
+                        <div id="crewsEmpty" class="text-center py-4 d-none">
+                            <p class="text-muted">No crews on the leaderboard yet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top Achievers Tab -->
+            <div class="tab-pane fade" id="achievements" role="tabpanel">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title mb-4">Top Edgerunners by Achievements Unlocked</h5>
+
+                        <!-- Loading spinner -->
+                        <div id="achievementsLoading" class="spinner-container">
+                            <div class="spinner-border text-primary" role="status"></div>
+                        </div>
+
+                        <!-- Achievements table -->
+                        <div id="achievementsTable" class="table-responsive d-none">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th width="60">Rank</th>
+                                        <th>Username</th>
+                                        <th>Achievements</th>
+                                        <th>Points</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="achievementsTableBody">
+                                    <!-- Populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Empty state -->
+                        <div id="achievementsEmpty" class="text-center py-4 d-none">
+                            <p class="text-muted">No achievements unlocked yet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bootstrap 5.3 JavaScript Bundle (includes Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- My JavaScript files - Order matters! -->
+    <script src="js/services/getCurrentURL.js"></script>
+    <script src="js/services/queryCmds.js"></script>
+    <script src="js/utils/auth.js"></script>
+    <script src="js/components/navBar.js"></script>
+    <script src="js/components/userNavbarToggle.js"></script>
+    <script src="js/pages/leaderboard.js"></script>
+</body>
+
+</html>

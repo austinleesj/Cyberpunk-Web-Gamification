@@ -1,0 +1,310 @@
+/*=====================================================================================
+  COLOR THEME - CYBERPUNK EDGE CITY APPLICATION
+  I'm using CSS variables to create a consistent color theme throughout the app.
+  This makes it easy to change colors in one place instead of searching through files.
+  Theme: Dark cyberpunk with neon cyan and magenta accents
+======================================================================================*/
+
+:root {
+    /* Primary brand colors - Neon Cyan */
+    --primary-color: #00f0ff;
+    /* Neon cyan */
+    --primary-dark: #00b8d4;
+    /* Darker cyan for hover states */
+    --primary-light: #33f5ff;
+    /* Lighter cyan for accents */
+
+    /* Secondary colors - Neon Magenta */
+    --secondary-color: #ff2d6a;
+    /* Neon magenta/pink */
+    --secondary-dark: #d4264f;
+    /* Darker magenta for hover */
+
+    /* Accent colors - Additional cyberpunk hues */
+    --accent-purple: #9d4edd;
+    /* Neon purple */
+    --accent-orange: #ff6b35;
+    /* Neon orange */
+
+    /* Glow effects */
+    --glow-cyan: rgba(0, 240, 255, 0.8);
+    --glow-magenta: rgba(255, 45, 106, 0.8);
+
+    /* Neutral colors - Dark cyberpunk backgrounds */
+    --background: #0a0a0f;
+    /* Very dark blue-black background */
+    --surface: #13131a;
+    /* Dark card/container background */
+    --surface-light: #1a1a2e;
+    /* Slightly lighter surface */
+    --text-primary: #e0e0e0;
+    /* Light gray for main text */
+    --text-secondary: #8888a0;
+    /* Muted purple-gray for secondary text */
+
+    /* Status colors */
+    --success: #00ff88;
+    /* Neon green for success */
+    --error: #ff2d6a;
+    /* Magenta for errors */
+    --warning: #fcee09;
+    /* Cyberpunk yellow for warnings */
+    --info: #00f0ff;
+    /* Cyan for info */
+
+    /* UI element colors */
+    --border-color: #2a2a3e;
+    /* Dark purple-gray borders */
+    --shadow: rgba(0, 240, 255, 0.1);
+    /* Cyan-tinted shadows */
+}
+
+/* Bootstrap component customization using my theme colors */
+.btn-primary {
+    background: linear-gradient(45deg, var(--primary-color), var(--primary-light));
+    border: 2px solid var(--primary-color);
+    color: #0a0a0f;
+    font-weight: 600;
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(45deg, var(--primary-dark), var(--primary-color));
+    border-color: var(--primary-color);
+    color: #0a0a0f;
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(0, 240, 255, 0.6);
+}
+
+.btn-secondary {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+    color: #ffffff;
+}
+
+.btn-secondary:hover {
+    background-color: var(--secondary-dark);
+    border-color: var(--secondary-dark);
+    box-shadow: 0 0 15px rgba(255, 45, 106, 0.4);
+}
+
+.btn-outline-primary {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #0a0a0f;
+}
+
+.btn-outline-light {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-outline-light:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #0a0a0f;
+}
+
+.btn-outline-secondary {
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+.btn-outline-secondary:hover {
+    background-color: var(--surface-light);
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.btn-light {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #0a0a0f;
+    font-weight: 600;
+}
+
+.btn-light:hover {
+    background-color: var(--primary-light);
+    border-color: var(--primary-light);
+    color: #0a0a0f;
+}
+
+/* Card styling with my theme */
+.card {
+    background-color: var(--surface);
+    border-color: var(--border-color);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    color: var(--text-primary);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 240, 255, 0.2);
+    border-color: var(--primary-color);
+}
+
+.card-header {
+    background-color: var(--surface-light);
+    border-bottom-color: var(--border-color);
+}
+
+/* Custom background colors */
+.bg-custom-primary {
+    background-color: var(--surface-light) !important;
+    border: 1px solid var(--primary-color);
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+}
+
+.bg-custom-surface {
+    background-color: var(--surface);
+}
+
+.bg-light {
+    background-color: var(--surface) !important;
+}
+
+.bg-dark {
+    background-color: #050508 !important;
+}
+
+/* Text colors */
+.text-custom-primary {
+    color: var(--primary-color);
+}
+
+.text-custom-secondary {
+    color: var(--text-secondary);
+}
+
+.text-secondary {
+    color: var(--text-secondary) !important;
+}
+
+.text-primary {
+    color: var(--primary-color) !important;
+}
+
+.text-muted {
+    color: var(--text-secondary) !important;
+}
+
+/* Form controls - dark theme */
+.form-control,
+.form-select {
+    background-color: var(--surface-light);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+.form-control::placeholder {
+    color: var(--text-secondary);
+}
+
+.form-label {
+    color: var(--text-primary);
+}
+
+/* Table styling - override Bootstrap 5.3 internal variables for dark theme */
+.table {
+    --bs-table-color: #e0e0e0;
+    --bs-table-bg: transparent;
+    --bs-table-border-color: var(--border-color);
+    --bs-table-striped-color: #e0e0e0;
+    --bs-table-striped-bg: rgba(0, 240, 255, 0.03);
+    --bs-table-hover-color: #00f0ff;
+    --bs-table-hover-bg: rgba(0, 240, 255, 0.08);
+    color: #e0e0e0 !important;
+}
+
+.table thead th {
+    border-bottom: 2px solid var(--primary-color) !important;
+    color: var(--primary-color) !important;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.table td {
+    color: #e0e0e0 !important;
+    border-bottom-color: var(--border-color);
+    padding: 0.85rem 0.75rem;
+}
+
+.table tbody tr {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.table tbody tr:hover td {
+    color: var(--primary-color) !important;
+}
+
+/* Nav tabs */
+.nav-tabs {
+    border-bottom-color: var(--border-color);
+}
+
+.nav-tabs .nav-link {
+    color: var(--text-secondary);
+}
+
+.nav-tabs .nav-link:hover {
+    border-color: var(--border-color);
+    color: var(--primary-color);
+}
+
+.nav-tabs .nav-link.active {
+    background-color: var(--surface);
+    border-color: var(--border-color) var(--border-color) var(--surface);
+    color: var(--primary-color);
+}
+
+/* Modal styling */
+.modal-content {
+    background-color: var(--surface);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+.modal-header {
+    border-bottom-color: var(--border-color);
+}
+
+.modal-footer {
+    border-top-color: var(--border-color);
+}
+
+.btn-close {
+    filter: invert(1);
+}
+
+/* Alert overrides */
+.alert-danger {
+    background-color: rgba(255, 45, 106, 0.15);
+    border-color: var(--secondary-color);
+    color: var(--secondary-color);
+}
+
+.alert-success {
+    background-color: rgba(0, 255, 136, 0.15);
+    border-color: var(--success);
+    color: var(--success);
+}
+
+.alert-warning {
+    background-color: rgba(252, 238, 9, 0.15);
+    border-color: var(--warning);
+    color: var(--warning);
+}
+
+/* Spinner */
+.spinner-border.text-primary {
+    color: var(--primary-color) !important;
+}
